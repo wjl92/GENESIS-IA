@@ -1,0 +1,11 @@
+# Secrets et sorties locales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+/build/
+/out/
+**/__pycache__/
+*.tmp
+*.log
