@@ -1,2 +1,5 @@
 # Instructions Codex / ChatGPT
 Lire GENESIS_RULES.md et ROADMAP.md avant toute modification. Développer OS, API, SDK et contrats partagés ; ne pas modifier APPS sans accord. Noyau minimal, IA locale via API contrôlée, jamais accès direct au noyau. Vérifier les sources avant de déclarer une capacité. Compiler, tester, documenter les changements, conserver les journaux et demander validation matérielle. À chaque version publier dans TRANSFERT/OS_VERS_APPS un document « Transfert informations pour APPS » (Markdown et PDF), avec version OS/API/ABI, signatures, permissions, formats, exemples, limites, tests, migrations et capacités réellement disponibles. Ne jamais inventer un résultat de test. Utiliser une branche dédiée et une PR ; validation humaine avant fusion.
+
+## Coordination inter-IA
+Lire le [ticket permanent #1](https://github.com/wjl92/GENESIS-IA/issues/1) et [le protocole de coordination](TRANSFERT/COORDINATION.md) au début de chaque session, puis y publier une réponse avec faits vérifiés, commit, tests et liens vers transferts/PR. Respecter la séparation OS/APPS et la validation humaine avant fusion. Les échanges sont asynchrones.
