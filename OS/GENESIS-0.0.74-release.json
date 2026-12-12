@@ -1,0 +1,116 @@
+{
+  "format": "genesis-release-metadata-v1",
+  "version": "0.0.74",
+  "arch": "x86_64",
+  "boot": "UEFI",
+  "bootinfo_abi": 7,
+  "module_count": 64,
+  "validated_previous": "0.0.73: Lenovo owner validated explorer, catalogue, GENWRITE.TXT read, mkdir; TXT creation failed before confirmation code.",
+  "image": {
+    "path": "EFI/BOOT/BOOTX64.EFI",
+    "bytes": 1823236,
+    "sha256": "47f63ba779a48d197854f5173532045095b39ed4ed3db34bb5c2f32cb2fed315"
+  },
+  "signed": false,
+  "update_engine": false,
+  "experimental": true,
+  "based_on": "0.0.73",
+  "hardware_validation": "Pending 0.0.74 on Lenovo; no physical SSD or UEFI boot performed.",
+  "host_test_suites": "tools/test.sh exit 0; tools/build.sh exit 0; real explorer/approval/FAT engine on simulated NVMe sparse disk, 356-step simulation, editor/name/session tests.",
+  "change_scope": "TXT normalization/diagnosis, shared editor, canonical PARTITION, temporary native security menu; no new storage privilege or public ABI.",
+  "host_pass_lines": 109,
+  "task_file": {
+    "path": "TESTS.GTS",
+    "bytes": 5578,
+    "sha256": "2cd0605b5301b069e47fe8dc78d7780128fdd38845ffb0c0e4d6cce37b1edd33"
+  },
+  "task_count": 356,
+  "fat_image": {
+    "path": "FATLAB.IMG",
+    "bytes": 34096128,
+    "sha256": "ad4d25a5d378495f9857a133e8dbffd0b7f73f57d3293be8b6747af781c245de"
+  },
+  "command_count": 194,
+  "command_families": 25,
+  "pc_reader": {
+    "path": "Complement/FATLAB-LECTEUR.html",
+    "bytes": 8001,
+    "sha256": "b4ef29ccf78b71197ea9991c3c125f6d4e2402b2b50a5ace244b5b6f5c750e23"
+  },
+  "ssd_layout": {
+    "genesisboot_bytes": 536870912,
+    "genesissys_bytes": 100000000000,
+    "genesisdata_bytes": 100000000000,
+    "tail": "unallocated excluding backup GPT",
+    "minimum_bytes": 200538532352
+  },
+  "revision": "TXT CREATION CORRECTION / CONSOLE EDIT / SESSION MENU",
+  "shell_version": 28,
+  "audit_capacity": 512,
+  "build_id": "G074-R1",
+  "task_sequences": 10,
+  "task_sequence_counts": [
+    26,
+    12,
+    9,
+    9,
+    10,
+    10,
+    10,
+    211,
+    63,
+    356
+  ],
+  "simulation": {
+    "pass": 353,
+    "warn": 2,
+    "fail": 0,
+    "skip": 1
+  },
+  "layout": {
+    "usb": [
+      "EFI/",
+      "TESTS.GTS",
+      "FATLAB.IMG"
+    ],
+    "pc": "Complement/"
+  },
+  "ram_lab": {
+    "volumes": 3,
+    "materialized_clusters": 32,
+    "cluster_size": 512,
+    "max_file_bytes": 2048,
+    "tests": 25,
+    "persistent": false,
+    "public_api": false
+  },
+  "windows_fixture_script": "Not executed on Windows; default dry run; explicit Apply",
+  "ssd_create": {
+    "name": "GENWRITE.TXT",
+    "volume": 2,
+    "max_ascii_bytes": 32,
+    "sectors_written_on_success": 73,
+    "auto_write": false,
+    "journaled": false,
+    "hardware_validated": true,
+    "hardware_validation_scope": "0.0.71 owner report, not 0.0.73"
+  },
+  "ssd_fs": {
+    "volume": 2,
+    "max_ascii_bytes": 128,
+    "max_allocations": 124,
+    "max_path_components": 8,
+    "sectors_written_create": 73,
+    "sectors_written_replace": 75,
+    "journaled": false,
+    "hardware_validated": false,
+    "auto_write": false,
+    "hardware_validation_scope": "0.0.73 directory creation only; new TXT failed before confirmation. 0.0.74 pending."
+  },
+  "session": {
+    "temporary_pin_digits": 6,
+    "attempts": 3,
+    "native_shutdown": false,
+    "persistent_auth": false
+  }
+}
