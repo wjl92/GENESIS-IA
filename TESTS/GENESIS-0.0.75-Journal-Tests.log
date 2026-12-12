@@ -1,0 +1,273 @@
+EFI/BOOT/BOOTX64.EFI: PE32+ executable for EFI (application), x86-64 (stripped to external PDB), 3 sections
+GENESIS 0.0.75 - BUILD G075-R1
+PASS: PE auto-boot 3-second window, ENTREE menu and preflight fallback.
+PASS: ENTREE real PE menu: all five choices, arrow wrap, Escape default and preflight fallback.
+PASS: three incorrect passwords lock UEFI; no command prompt before authentication.
+GENESIS OS 0.0.75
+ENTREE : MENU DE DEMARRAGE
+GENESIS OS 0.0.75 | BOOT MANAGER
+====================================
+
+ > 1  COGNITIVE
+   2  STANDARD
+   3  DIAGNOSTIC
+   4  RECOVERY
+   5  UEFI CONSOLE
+
+HAUT/BAS | ENTREE | 1-5 | ESC: COGNITIVE
+F2: change keyboard layout | ESC: cancel
+UEFI password: ***
+[ ECHEC ] Access denied
+UEFI password: ***
+[ ECHEC ] Access denied
+UEFI password: ***
+[ ECHEC ] Access denied
+UEFI locked - restart required
+
+PASS: real PE binary loaded at random address; relocation, UEFI ABI, keyboard, console, commands, memory map and reset mocks verified.
+PASS: native framebuffer format progress 0/50/100%, pixel widths and bounds.
+PASS: GOP preflight, unsupported mode refusal, map/exit retry, fatal failure without firmware calls, BootInfo/ACPI, arena reservation/cleanup, PMM self-test, memory map, RGB/BGR, exception rendering and framebuffer bounds.
+NOTE: kernel_handoff and kernel_stop are test doubles; privileged CPU instructions are not executed by this host test.
+PASS: PMM allocation, alignment, exact release, invalid frees, 4096 single pages, fragmentation, exhaustion, reuse, RAM write/read, map validation.
+PASS: controlled interrupt dispatch, order, RIP matching, error-code and duplicate rejection, exception names.
+PASS: 256 distinct ISR targets, relative offset table, error-code normalization, 15 GPR saves/restores, IRETQ, INT3 and INT 80H machine code.
+PASS: x2APIC capability and mode checks, LVT masks, priority, 2 simulated timer events, EOI, stop, timeout, pending IRQ and error paths.
+PASS: real x86-64 stack switches, 3-task round robin, FIFO messages, full/empty/invalid rejection, 20 repeated runs, budget, capacity, allocation failure, canary detection and PMM recovery.
+PASS: bounded log wrap/ordering/invalid events/fatal entry; PCI address and multifunction inventory (NVMe/xHCI/Intel RAID); security capability vs active state and baseline rejection.
+PASS: all 8191 valid GDT selectors, Ring 0 / Ring 3 descriptor disjointness, TSS base/type/limit, 4-level alias layout, NX bit, occupied slot and alignment rejection.
+PASS: one-shot exact page-fault recovery for RO/NX/guard; rejects wrong CR3/CR2/RIP/error/vector/CPL/IF and duplicates.
+PASS: independent 4-level 4KiB tables, W^X, supervisor-only, non-global, unmapped guard/null, duplicate/unaligned/high/user/global rejection, 1GiB/2MiB PAT conversion, parent permissions and allocation exhaustion.
+PASS: linked text/data/guard boundaries, 32KiB live stack, safe RO/NX probe targets.
+PASS: independent user branch, U/S, RX code, RW/NX stack, guard, no kernel branch edits, bounded syscall cookie/ENOSYS/exit, exact user PF 05, bad CPL/SS/RSP/RIP/flags/CR2/error/phase and duplicate refusal.
+PASS: bounded position-independent Ring 3 blob, 4 INT 82 sites, IRETQ entry and saved-stack return disassembly.
+PASS: two private CR3 layouts at same VA with distinct RX/RW-NX pages, unmapped guard, immutable supervisor root, rejects inherited U/S, invalid phys; A/B/A policy, kernel PID, 1 allow/2 deny, invalid root/CPL/SS/RSP/flags/RIP/cookie/operation/phase/duplicate rejection.
+PASS: private process probe is position independent; same-VA cookie and counter access, 4 INT 82 sites and bounded relative jumps.
+PASS: exact owned user page range, full-span/overflow/guard/kernel/foreign-page rejection, all four P/U/S and R/W levels, huge page rejection, expected user UD termination and wrong context/phase/duplicate refusal.
+PASS: position-independent user copy probe, 5 request sites + failure exit, UD2 termination, CR4 activation and supervisor probe instructions present.
+PASS: PCI BAR32/64 decoding and refusal, MMIO RAM/framebuffer/address-width exclusion and DMAR-only reserved page policy, exact UC PAT, supervisor RO/NX temporary leaf and unmap, xHCI/NVMe capability fields and malformed registers.
+PASS: xHCI operational read-only snapshot, bounded extended capability/legacy/USB protocol walk and refusal, 4-page offline DMA ring layout, malformed/address-width rejection, scrub, PMM release and allocation failure.
+PASS: UEFI PCI I/O BAR resource discovery and cleanup, descriptor/resource/identity refusal, xECP at 0x8000 fails safely with 4KiB and succeeds within verified 64KiB, payload boundary refusal.
+PASS: DMA alignment, overflow/32-bit refusal, zero/scrub, exact release; 34 scratchpads + DCBAA, malformed/zero/max supported counts, allocation rollback; six offline xHCI register values, unsafe state/range refusal, complete 39-page recovery.
+PASS: xHCI hardware reset logic (mock): ownership/no legacy, SMI, PCI DMA-off, exact writes, halted/error guards, bounded reset/CNR timeouts, ready verification.
+PASS: xHCI live configuration (mock): exact six ordered register writes, CRCR stopped semantics, DCBAA/scratch/ring values, 16 read-only ports, DMA-off guard, allocation rollback, pointer pinning on every partial failure.
+PASS: ACPI RSDP/XSDT/DMAR bounds, checksums, DRHD enumeration, missing table, malformed/duplicate units and untrusted memory rejection; unrelated table isolation, cross-descriptor span, precise failure location.
+PASS: xHCI run mock: No-Op / Enable / Disable / Enable / Disable, connected USB2 protocol slot type, port event and completion pointer/code/cycle/slot, ERDP updates, bounded timeouts, blocked gate, enable ambiguity, halt/DMA/reset failures pin buffers, reset release; port reset success, stale PRC, timeout, unplug, bad PED, unknown speed, failed acknowledge and unpowered port; live address/EP0 reads, invalid state/descriptor/transfer, disable failure, pinned device buffers on reset failure, both context sizes, scrub/free.
+  640x360: 138 text draws, 4/64 recent logs, success
+  640x360: 138 text draws, 3/64 recent logs, failure
+  800x600: 201 text draws, 64/64 recent logs, success
+  800x600: 202 text draws, 64/64 recent logs, failure
+  1024x768: 201 text draws, 64/64 recent logs, success
+  1024x768: 202 text draws, 64/64 recent logs, failure
+  1280x720: 201 text draws, 64/64 recent logs, success
+  1280x720: 202 text draws, 64/64 recent logs, failure
+  1366x768: 201 text draws, 64/64 recent logs, success
+  1366x768: 202 text draws, 64/64 recent logs, failure
+  1600x900: 168 text draws, 30/64 recent logs, success
+  1600x900: 168 text draws, 29/64 recent logs, failure
+  1920x1080: 202 text draws, 64/64 recent logs, success
+  1920x1080: 203 text draws, 64/64 recent logs, failure
+  2560x1440: 201 text draws, 64/64 recent logs, success
+  2560x1440: 202 text draws, 64/64 recent logs, failure
+  3840x2160: 202 text draws, 64/64 recent logs, success
+  3840x2160: 203 text draws, 64/64 recent logs, failure
+PASS: three-column diagnostics, all status lines, exact counters, distinct green/red/skip, newest log and footer, no overlap or clipping on nine resolutions.
+PASS: offline USB2 input/output/EP0 context layouts CSZ32/64, initial MPS, full-page corruption detection, invalid address/stride/port/speed/MPS.
+PASS: bounded USB device descriptor parser; all 256 MPS byte values, exact lengths, type, configuration count, VID/PID little endian, exact negotiated MPS.
+PASS: HID Alt+E native explorer, no repeat, Alt+C console.
+PASS: HID editor keys, AZERTY Ctrl+A and Ctrl+Alt+Delete chord, one shot.
+PASS: continuous HID transfer and event ring cycles over 810 reports, both context sizes, restart/UEFI/stop actions, late transfer failure and scrub.
+PASS: native USB keyboard simulated (32/64 byte contexts): scan non-HID then HID, EP0 MPS evaluate, configuration and HID requests, interrupt reports, AZERTY shift/caps, held/rollover, no keyboard, malformed config, bad transfer, timeout, safe reset/pinning.
+PASS: new FAT32, GPT CHECK and Ring3 console routes, bounds and cache-only results.
+PASS: console mid-line insert/delete, Tab preserves suffix, history cursor, select-all.
+PASS: singular/plural partition aliases, Tab disambiguation, GPT roles and GUID, FS index, reserved MSR, raw PMBR, last command echo.
+PASS: 16 command families, contextual HELP, third token help, live hint, second-token Tab cycling, USB snapshots, aliases, no action on invalid syntax, FS cache and preserved history.
+PASS: prediction, Tab cycling, HELP completion, no argument modification or execution, bounds and hidden console.
+PASS: cumulative console commands, history wrap, indexed PCI/log and unavailable clock.
+PASS: native console state, 100 Alt+C returns, direct visible input, bounded line, keyboard editing, commands and restart actions.
+PASS: NVMe volume scan GPT/MBR, CRC refusal, overlap refusal, read failure, cached LBA0, no media writes.
+PASS: NVMe FAT metadata and cluster integrated, only read opcodes, DMA released.
+PASS: VFS NVMe mount, geometry identity, file prefix, offset read, chain check and changed media refusal.
+PASS: FAT32 integrated simulated NVMe DMA transaction, read-only opcode, root and file prefix, wrong volume refusal.
+PASS: exact GPT GUID types, MSR skip and stable indexes, malformed PMBR raw evidence with valid GPT, no size-based guessing.
+PASS: NVMe controlled GPT FAT32 demo, plan read-only, changed identity refused, one WRITE/FLUSH, readback and DMA cleanup.
+PASS: measured format progress, six phases, WRITE/FLUSH/VERIFY, post-check failure never reports 100%, final GPT/FAT/TXT validation.
+PASS: actual NVMe command path on sparse host disk: plan zero WRITE, wrong code/identity refused, 73 WRITE/FLUSH, new file read after controller restart, second creation refused, reserve intact.
+PASS: 0.0.71 migration on sparse disk, named directory, nested file, COW replace, reset/re-read and preserved older GENWRITE.TXT/reserve.
+PASS: explorer bare name FIC -> FIC.TXT, plan code without writes, human confirmation, 73 writes, fresh NVMe scan/read exact BONJOUR1, reserve intact.
+PASS: full sparse SSD format, token refusal, GPT CRC/PMBR exact, 3 FAT32, two exact 100 GB volumes, unallocated reserve untouched, persistent TXT write/readback.
+PASS: NVMe simulated firmware takeover/refusal/timeout, 64-bit LBA, bound checks, GPT header/array CRC, MBR, six completion failures, FLBAS bit4 without metadata, rejected metadata/PI/invalid format/size, empty Identify, DMA cleanup.
+PASS: FAT32/NTFS/exFAT geometry, 512/4096, invalid sizes, FAT bounds, root/MFT, exFAT shift/heap, encrypted marker, unsupported sector size and unknown.
+PASS: named API 1..13 consultation and simulation, descriptive checks, denied/unknown IDs, strict shortcut.
+PASS: GUARDIAN broker denies AI and forged identities, actual console simulation and audit, NEXUS contract and three native tests; no disk callback.
+PASS: NEXUS response schema rejects corrupt identity, mask, data, text and audit; GUARDIAN reasons and exact session counters.
+PASS: structured Shell API V1, positive policy, typed results, indexed calls, denied operations, no disk callback, console isolation, audit origins/rejections/redaction/pending/wrap, preview and Tab.
+PASS: FAT metadata read-only, FSInfo signatures/ranges, labels, active FAT, sample, cluster categories, root loop, I/O refusal.
+PASS: FAT VFS path, case folding, two-level tree, absent path, cycle, ambiguity, depth.
+PASS: FAT32 RO root/subdirectory/file prefix/empty file, bounds, invalid index/type/cluster, IO failure, cycle, VBR refusal.
+PASS: FAT32 LFN multi-entry, cross-sector, UTF-8/surrogates, maximum length, malformed padding/checksum and alias fallback.
+PASS: VFS lookup beyond 32 displayed entries, late duplicate refusal, sector/fragmented-cluster reads, EOF, corruption, I/O and budget.
+PASS: three native RAM self-tests (read, LFN, VFS) execute actual reader.
+PASS: Ring 3 Shell ABI bounded disjoint owned buffers, read/write PTEs, overflow, foreign page and kernel address rejection.
+PASS: linked Ring3 Shell probe, bounded relative code, INT 82 call 21 and exit.
+PASS: explicit DATA profile with GPT identity and read-only file verification.
+PASS: native control commands, real due tick, missed intervals, audit and zero disk calls.
+PASS: all API report labels and descriptions, unchanged GTS tokens, no disk callback.
+PASS: sequence 1, 26 diagnostics.
+PASS: sequence 2, 12 diagnostics.
+PASS: sequence 3, 9 diagnostics.
+PASS: sequence 4, 9 diagnostics.
+PASS: sequence 5, 10 diagnostics.
+PASS: sequence 6, 10 diagnostics.
+PASS: sequence 7, 10 diagnostics.
+PASS: sequence 8, 211 diagnostics.
+PASS: sequence 9, 69 diagnostics.
+PASS: sequence 10, 362 diagnostics.
+PASS: LAB console, no overwrite, private text audit, separate fixture tests, no disk callbacks.
+PASS: all 10 numbered commands executed; no format/write callback; non-storage sequences make zero disk calls.
+PASS: sequences 5/6/7 isolate volume, verify exact files, report missing fixture, reject wrong content, stop on changed identity and failed NVMe; no writes.
+PASS: empty physical-volume mock and missing volume index handled without false success.
+PASS: sequence 10 works without TESTS.GTS; invalid sequence and existing mount refused before callbacks.
+PASS: Diagnostic and Recovery modes reject disk writes before callbacks.
+PASS: format confirmation, wrong token, cancellation, GTS denial and status colors.
+PASS: VFS long names, indexed name, read offset, hex, verify, overflow and missing argument refusal.
+PASS: VFS console path normalization, failed CD retains path, root confinement, CAT, TREE, unmount.
+PASS: human-only SSD creation plan/commit, wrong/cancelled/replayed token refused, masked text, maintenance refused.
+PASS: named SSD creation broker: human-only plan, one-use confirmation, no script, masked payload, diagnostic denial.
+PASS: all 362 tests, safe QUICK, API policy, persistent boot snapshot, 16 summary pages and direct shell.
+PASS: strict task grammar, complete rejection before real actions, audit per step and warning, report navigation, cache prerequisites, failed NVMe skips dependent tests, repeat run.
+PASS: UEFI loaded-image volume only, read-only path, partial reads, missing file, I/O failure, oversize refusal and handle cleanup.
+PASS: PMBR exact/saturated/invalid, double GPT gate, 4-byte repair simulation; FAT32 RAM create/read/rollback.
+PASS: FAT32 persistent host file close/reopen, real FAT reader, exact sectors, idempotence, wrong size and interrupted write refusal.
+PASS: CPUID family/model, leaf bounds, topology, frequencies, cache geometry, missing leaves, native host query.
+PASS: UEFI FAT image fixed path, correct boot volume, exact flags, close/reopen, flush, missing file and short write refusal.
+PASS: navigateur FATLAB : image vierge C, image persistante C, texte exact, taille, signature, FAT, racine, donnees, secteurs inattendus, ecriture interrompue, UI simulee, export exact et refus.
+PASS: text reader exhaustive bytes and 33411 bounded windows, EOF, malformed reports and no stale output
+PASS: physical-write engine on RAM fixture only, read plan, single data sector, idempotence, wrong label/mirror/seed, write/flush/re-read faults.
+PASS: TASK RUN progress framebuffer: all 362 positions, 99/100, 275/302, final, invalid bounds, RGB/BGR and 3 resolutions.
+PASS: cursor pixel, security menu/PIN/lock renderer, real console renderer RGB/BGR, four colored counters and detail statuses, denial, framebuffer bounds on three resolutions.
+PASS: CONFIG console transaction, committed API view, schedule, rollback, modes, audit saturation, reset, no disk writes.
+PASS: OBSERVER cadence, bounded history, journal gap, passive API, invalid response, IA/Ring3 refusal and reset.
+PASS 21 ELF selftests
+PASS app loader: valid ELF, truncation, null, W+X, invalid entry
+PASS TREE 0
+PASS TREE 1
+PASS TREE 2
+PASS TREE 3
+PASS TREE 4
+PASS TREE 5
+PASS TREE 6
+PASS TREE 7
+PASS TREE 8
+PASS TREE 9
+PASS TREE 10
+PASS TREE 11
+PASS TREE 12
+PASS TREE 13
+PASS TREE 14
+PASS TREE 15
+PASS TREE 16
+PASS TREE 17
+PASS TREE 18
+PASS TREE 19
+PASS TREE 20
+PASS TREE 21
+PASS TREE 22
+PASS TREE 23
+PASS TREE 24
+PASS TREE 25
+PASS TREE 26
+PASS TREE 27
+PASS TREE 28
+PASS TREE 29
+PASS dataset 0
+PASS dataset 1
+PASS dataset 2
+PASS dataset 3
+PASS dataset 4
+PASS dataset 5
+PASS dataset 6
+PASS dataset 7
+PASS dataset 8
+PASS dataset 9
+PASS dataset 10
+PASS dataset 11
+PASS dataset 12
+PASS dataset 13
+PASS dataset 14
+PASS dataset 15
+PASS dataset 16
+PASS dataset 17
+PASS dataset 18
+PASS dataset 19
+PASS dataset 20
+PASS dataset 21
+PASS dataset 22
+PASS dataset 23
+PASS dataset 24
+PASS sandbox 00 3 VOLUMES FAT32 ISOLES
+PASS sandbox 01 CREATION DOSSIER
+PASS sandbox 02 SOUS-DOSSIER
+PASS sandbox 03 REFUS DOUBLON DOSSIER
+PASS sandbox 04 REFUS CHEMIN RELATIF / TRAVERSEE
+PASS sandbox 05 CREATION TXT ET RELECTURE
+PASS sandbox 06 SOURCE ABSENTE
+PASS sandbox 07 COPIE INTER-VOLUME
+PASS sandbox 08 REFUS ECRASEMENT COPIE
+PASS sandbox 09 COPIE MEME VOLUME
+PASS sandbox 10 SOURCE INCHANGEE
+PASS sandbox 11 FAT MIROIR APRES COPIE
+PASS sandbox 12 FICHIER 2048 OCTETS / 4 CLUSTERS
+PASS sandbox 13 EOF ET TAILLE
+PASS sandbox 14 VERIFICATION CHAINE COMPLETE
+PASS sandbox 15 SATURATION CLUSTERS ATOMIQUE
+PASS sandbox 16 SATURATION REPERTOIRE
+PASS sandbox 17 ROLLBACK RAM APRES DONNEES
+PASS sandbox 18 ROLLBACK RAM APRES ENTREE
+PASS sandbox 19 ROLLBACK RAM APRES RELECTURE
+PASS sandbox 20 REFUS TAILLE ET NOM NON TXT
+PASS sandbox 21 REFUS INDEX VOLUME
+PASS sandbox 22 DOUBLON INSENSIBLE A LA CASSE
+PASS sandbox 23 REFUS FAT MIROIR INCOHERENTE
+PASS sandbox 24 DEMO 3 VOLUMES ET REFUS REINITIALISATION
+PASS: session interactive, texte exact, copie, arbre, refus ecrasement et isolation des autotests.
+SSD CREATE 00 PASS
+SSD CREATE 01 PASS
+SSD CREATE 02 PASS
+SSD CREATE 03 PASS
+SSD CREATE 04 PASS
+SSD CREATE 05 PASS
+SSD CREATE 06 PASS
+SSD CREATE 07 PASS
+SSD CREATE 08 PASS
+SSD CREATE 09 PASS
+SSD CREATE 10 PASS
+SSD CREATE 11 PASS
+SSD CREATE 12 PASS
+SSD CREATE 13 PASS
+SSD CREATE 14 PASS
+SSD FS 00 PASS
+SSD FS 01 PASS
+SSD FS 02 PASS
+SSD FS 03 PASS
+SSD FS 04 PASS
+SSD FS 05 PASS
+SSD FS 06 PASS
+SSD FS 07 PASS
+SSD FS 08 PASS
+SSD FS 09 PASS
+SSD FS 10 PASS
+SSD FS 11 PASS
+SSD FS 12 PASS
+SSD FS 13 PASS
+SSD FS 14 PASS
+SSD FS 15 PASS
+SSD FS 16 PASS
+SSD FS 17 PASS
+SSD FS 18 PASS
+SSD FS 19 PASS
+PASS: TXT suffix auto, name/empty text rejection, insertion, rejected plan with draft intact, explorer volume selection, read-only gates, pages, directory traversal, text view, creation/folder/edit, one-shot confirmation, cancel, failed WRITE lock, audit privacy, framebuffer bounds 640x360 / 1920x1080.
+
+--- GENESIS 0.0.75 / G075-R1 ---
+tools/test.sh: exit 0 (inclut tools/build.sh)
+TASK RUN 10 (mock): 359 OK, 2 ALERTES attendues, 0 ECHEC, 1 IGNORE.
+Aucun boot ni SSD physique teste : validation Lenovo en attente.
