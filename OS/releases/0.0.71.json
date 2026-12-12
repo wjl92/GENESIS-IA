@@ -1,0 +1,97 @@
+{
+  "format": "genesis-release-metadata-v1",
+  "version": "0.0.71",
+  "arch": "x86_64",
+  "boot": "UEFI",
+  "bootinfo_abi": 7,
+  "module_count": 64,
+  "validated_previous": "0.0.70 Lenovo: 285 OK, 15 warnings missing fixtures, 2 states not visible; LAB DEMO/tree observed; progress glyph bug",
+  "image": {
+    "path": "EFI/BOOT/BOOTX64.EFI",
+    "bytes": 1391590,
+    "sha256": "9ea7075fab55f112cccf3d8b63c1f63793ae44ee05adb347ac3e4ed0bd2c5e00"
+  },
+  "signed": false,
+  "update_engine": false,
+  "experimental": true,
+  "based_on": "0.0.70.1",
+  "hardware_validation": "Pending: native boot, keyboard, TASK RUN and physical SSD creation/reboot on Lenovo; no QEMU validation.",
+  "host_test_suites": "tools/test.sh exit 0; 15 SSD creation diagnostics, actual queue simulation on sparse disk, 73 WRITE/FLUSH, rebooted controller read. 317-step simulated TASK RUN and framebuffer tested.",
+  "change_scope": "Human-only controlled FAT32 root GENWRITE.TXT creation on pristine native GENESISDATA, one-shot code, no general write API.",
+  "host_pass_lines": 184,
+  "task_file": {
+    "path": "TESTS.GTS",
+    "bytes": 4965,
+    "sha256": "f91306ce6d764f33e4a5030eeef9065009917f876f1ac76196a091ad52546d3a"
+  },
+  "task_count": 317,
+  "fat_image": {
+    "path": "FATLAB.IMG",
+    "bytes": 34096128,
+    "sha256": "ad4d25a5d378495f9857a133e8dbffd0b7f73f57d3293be8b6747af781c245de"
+  },
+  "command_count": 186,
+  "command_families": 25,
+  "pc_reader": {
+    "path": "Complement/FATLAB-LECTEUR.html",
+    "bytes": 8001,
+    "sha256": "b4ef29ccf78b71197ea9991c3c125f6d4e2402b2b50a5ace244b5b6f5c750e23"
+  },
+  "ssd_layout": {
+    "genesisboot_bytes": 536870912,
+    "genesissys_bytes": 100000000000,
+    "genesisdata_bytes": 100000000000,
+    "tail": "unallocated excluding backup GPT",
+    "minimum_bytes": 200538532352
+  },
+  "revision": "FIRST CONTROLLED SSD FILE CREATION",
+  "shell_version": 27,
+  "audit_capacity": 512,
+  "build_id": "G071-R1",
+  "task_sequences": 10,
+  "task_sequence_counts": [
+    18,
+    12,
+    9,
+    9,
+    10,
+    10,
+    10,
+    186,
+    57,
+    317
+  ],
+  "simulation": {
+    "pass": 314,
+    "warn": 2,
+    "fail": 0,
+    "skip": 1
+  },
+  "layout": {
+    "usb": [
+      "EFI/",
+      "TESTS.GTS",
+      "FATLAB.IMG"
+    ],
+    "pc": "Complement/"
+  },
+  "ram_lab": {
+    "volumes": 3,
+    "materialized_clusters": 32,
+    "cluster_size": 512,
+    "max_file_bytes": 2048,
+    "tests": 25,
+    "persistent": false,
+    "public_api": false
+  },
+  "windows_fixture_script": "Not executed on Windows; default dry run; explicit Apply",
+  "ssd_create": {
+    "name": "GENWRITE.TXT",
+    "volume": 2,
+    "max_ascii_bytes": 32,
+    "sectors_written_on_success": 73,
+    "auto_write": false,
+    "journaled": false,
+    "hardware_validated": false
+  }
+}
