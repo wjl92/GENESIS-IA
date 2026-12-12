@@ -1,0 +1,88 @@
+{
+  "format": "genesis-release-metadata-v1",
+  "version": "0.0.70.1",
+  "arch": "x86_64",
+  "boot": "UEFI",
+  "bootinfo_abi": 7,
+  "module_count": 64,
+  "validated_previous": "0.0.70 Lenovo: 285 OK, 15 warnings missing fixtures, 2 states not visible; LAB DEMO/tree observed; progress glyph bug",
+  "image": {
+    "path": "EFI/BOOT/BOOTX64.EFI",
+    "bytes": 1325752,
+    "sha256": "6c5d0dca8dbc8ffbae6e26f612becc168ca5b1f45fe64968e17cb5a95e8866c0"
+  },
+  "signed": false,
+  "update_engine": false,
+  "experimental": true,
+  "based_on": "0.0.70",
+  "hardware_validation": "Pending; 0.0.70.1 native boot/progress on Lenovo and QEMU not tested",
+  "host_test_suites": "tools/test.sh exit 0; progress framebuffer compared with reference for all 302 positions in RGB/BGR, boundaries three resolutions",
+  "change_scope": "3 decimal digits in TASK RUN progress display only; no changes to diagnostics, hardware writes or public interfaces",
+  "host_pass_lines": 182,
+  "task_file": {
+    "path": "TESTS.GTS",
+    "bytes": 4677,
+    "sha256": "9664e6bdc6ba477fb7a9e3a443fca71a51ae16ca27135493685b6e764bf015fd"
+  },
+  "task_count": 302,
+  "fat_image": {
+    "path": "FATLAB.IMG",
+    "bytes": 34096128,
+    "sha256": "ad4d25a5d378495f9857a133e8dbffd0b7f73f57d3293be8b6747af781c245de"
+  },
+  "command_count": 183,
+  "command_families": 25,
+  "pc_reader": {
+    "path": "Complement/FATLAB-LECTEUR.html",
+    "bytes": 8001,
+    "sha256": "b4ef29ccf78b71197ea9991c3c125f6d4e2402b2b50a5ace244b5b6f5c750e23"
+  },
+  "ssd_layout": {
+    "genesisboot_bytes": 536870912,
+    "genesissys_bytes": 100000000000,
+    "genesisdata_bytes": 100000000000,
+    "tail": "unallocated excluding backup GPT",
+    "minimum_bytes": 200538532352
+  },
+  "revision": "TASK PROGRESS HOTFIX",
+  "shell_version": 27,
+  "audit_capacity": 512,
+  "build_id": "G0701-R1",
+  "task_sequences": 10,
+  "task_sequence_counts": [
+    18,
+    12,
+    9,
+    9,
+    10,
+    10,
+    10,
+    171,
+    57,
+    302
+  ],
+  "simulation": {
+    "pass": 299,
+    "warn": 2,
+    "skip": 1,
+    "fail": 0
+  },
+  "layout": {
+    "usb": [
+      "EFI/",
+      "TESTS.GTS",
+      "FATLAB.IMG"
+    ],
+    "pc": "Complement/"
+  },
+  "ram_lab": {
+    "volumes": 3,
+    "materialized_clusters": 32,
+    "cluster_size": 512,
+    "max_file_bytes": 2048,
+    "tests": 25,
+    "persistent": false,
+    "public_api": false
+  },
+  "windows_fixture_script": "Not executed on Windows; default dry run; explicit Apply"
+}

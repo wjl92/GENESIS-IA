@@ -1,0 +1,114 @@
+--- a/api/version.h
++++ b/api/version.h
+@@ -1,6 +1,6 @@
+ #ifndef GENESIS_VERSION_H
+ #define GENESIS_VERSION_H
+ /* Source unique de la version et identifiant de livraison. */
+-#define GEN_VERSION "0.0.70"
+-#define GEN_BUILD_ID "G070-R1"
++#define GEN_VERSION "0.0.70.1"
++#define GEN_BUILD_ID "G0701-R1"
+ #endif
+--- a/api/native_console.h
++++ b/api/native_console.h
+@@ -23,6 +23,8 @@
+ uint32_t task_status_color(unsigned);
+ void console_render(const Framebuffer*,const NativeConsole*);
+ void task_render(const Framebuffer*,const TaskReport*,unsigned);
++// Rendu progression : compteurs 001..TASK_MAX, sans action materielle.
++void task_progress_render(const Framebuffer*,unsigned,unsigned,const char*);
+ const char *native_console_status(unsigned);
+ unsigned native_console_predict(const NativeConsole*,char out[49]);
+ void native_console_hint(const NativeConsole*,char out[96]);
+--- a/kernel/mmio.c
++++ b/kernel/mmio.c
+@@ -170,14 +170,7 @@
+ // Une page de progression avant chaque test: reste visible si un test
+ // materiel se bloque (notamment une exception Ring3). Aucun appel UEFI.
+ static void task_progress(void*ctx,unsigned n,unsigned total,const char*name){
+- UsbWindow*w=ctx;const Framebuffer*f=w->fb;
+- char label[]="TEST 00/00 EN COURS";
+- label[5]='0'+n/10;label[6]='0'+n%10;label[8]='0'+total/10;label[9]='0'+total%10;
+- framebuffer_clear(f,0x0a1825);
+- framebuffer_text(f,16,16,"GENESIS OS " GEN_VERSION,0xe3eef6,3);
+- framebuffer_text(f,16,80,label,0x62e6a1,2);
+- framebuffer_text(f,16,120,name,0xe3eef6,2);
+- framebuffer_text(f,16,165,"ATTENDRE - LECTURE SEULE / DIAGNOSTIC",0xffce77,2);
++ UsbWindow*w=ctx;task_progress_render(w->fb,n,total,name);
+ }
+ // Le callback ne touche qu'au framebuffer, jamais aux files ou a la DMA NVMe.
+ static void format_progress(void*ctx,unsigned phase,unsigned op,unsigned done,unsigned total){
+--- a/drivers/console_view.c
++++ b/drivers/console_view.c
+@@ -4,6 +4,23 @@
+ // Rendu natif sans callbacks materiels hors framebuffer, ni mutation du shell.
+ static unsigned len(const char*s){unsigned n=0;while(s[n])n++;return n;}
+ static void digits(char*b,unsigned n){b[0]='0'+n/100%10;b[1]='0'+n/10%10;b[2]='0'+n%10;b[3]=0;}
++// Meme largeur decimale que les compteurs de rapport. Aucun chiffre tronque.
++_Static_assert(TASK_MAX<=999u,"progression: augmenter la largeur des compteurs");
++void task_progress_render(const Framebuffer*f,unsigned n,unsigned total,const char*name){
++ if(!framebuffer_valid(f))return;
++ char label[]="TEST 000/000 EN COURS";char a[4];
++ if(total>=1&&total<=TASK_MAX&&n>=1&&n<=total){
++  digits(a,n);for(unsigned i=0;i<3;i++)label[5+i]=a[i];
++  digits(a,total);for(unsigned i=0;i<3;i++)label[9+i]=a[i];
++ }else{
++  for(unsigned i=0;i<3;i++)label[5+i]=label[9+i]='?';
++ }
++ framebuffer_clear(f,0x0a1825);
++ framebuffer_text(f,16,16,"GENESIS OS " GEN_VERSION,0xe3eef6,3);
++ framebuffer_text(f,16,80,label,0x62e6a1,2);
++ framebuffer_text(f,16,120,name?name:"",0xe3eef6,2);
++ framebuffer_text(f,16,165,"ATTENDRE - LECTURE SEULE / DIAGNOSTIC",0xffce77,2);
++}
+ static void wrap(const Framebuffer*f,unsigned x,unsigned y,unsigned w,unsigned bottom,const char*s,unsigned scale,uint32_t color){
+  unsigned cols=w/(6*scale);if(cols>96)cols=96;
+  while(cols&&*s&&y+7*scale<=bottom){
+--- a/tests/test_console_view.c
++++ b/tests/test_console_view.c
+@@ -34,9 +34,36 @@
+  for(unsigned y=0;y<h;y++)for(unsigned x=w;x<stride;x++)assert(p[1+y*stride+x]==0xdeadbeef);
+  free(p);
+ }
++// Compare les pixels du vrai rendu natif avec une ligne de reference
++// produite independamment par snprintf (y compris nombres >99).
++static void check_progress(unsigned w,unsigned h,unsigned format,unsigned exhaustive){
++ const unsigned stride=w+3;size_t count=(size_t)stride*h;
++ uint32_t*p=malloc((count+2)*4),*q=malloc((count+2)*4);assert(p&&q);
++ for(size_t i=0;i<count+2;i++)p[i]=q[i]=0xdeadbeef;
++ Framebuffer f={(uintptr_t)(p+1),count*4,w,h,stride,format},g={(uintptr_t)(q+1),count*4,w,h,stride,format};
++ const unsigned cases[][2]={{1,9},{9,9},{1,99},{99,99},{99,100},{100,100},{101,302},{275,302},{301,302},{302,302},{0,302},{303,302},{1,0},{1,1000}};
++ unsigned steps=exhaustive?TASK_MAX:0;
++ for(unsigned j=0;j<steps+sizeof cases/sizeof cases[0];j++){
++  unsigned n=j<steps?j+1:cases[j-steps][0],total=j<steps?TASK_MAX:cases[j-steps][1];
++  char expected[32];if(total>=1&&total<=TASK_MAX&&n>=1&&n<=total)snprintf(expected,sizeof expected,"TEST %03u/%03u EN COURS",n,total);
++  else strcpy(expected,"TEST ???" "/??? EN COURS");
++  task_progress_render(&f,n,total,"CHECK PAGE 4");
++  framebuffer_clear(&g,0x0a1825);framebuffer_text(&g,16,80,expected,0x62e6a1,2);
++  unsigned ink=0;
++  for(unsigned y=80;y<94;y++)for(unsigned x=0;x<w;x++){
++   assert(p[1+y*stride+x]==q[1+y*stride+x]);
++   if(p[1+y*stride+x]==framebuffer_color(&f,0x62e6a1))ink++;
++  }
++  assert(ink>10&&p[0]==0xdeadbeef&&p[count+1]==0xdeadbeef);
++ }
++ for(unsigned y=0;y<h;y++)for(unsigned x=w;x<stride;x++)assert(p[1+y*stride+x]==0xdeadbeef);
++ free(p);free(q);
++}
+ int main(void){
+  assert(boot_disk_writes(BOOT_COGNITIVE)&&boot_disk_writes(BOOT_STANDARD));
+  assert(!boot_disk_writes(BOOT_RECOVERY)&&!boot_disk_writes(BOOT_DIAGNOSTIC)&&!boot_disk_writes(99));
+  for(unsigned i=0;i<2;i++){check(640,360,i);check(1280,720,i);check(1920,1080,i);}
++ for(unsigned i=0;i<2;i++){check_progress(640,360,i,1);check_progress(1280,720,i,0);check_progress(1920,1080,i,0);}
++ puts("PASS: TASK RUN progress framebuffer: all 302 positions, 99/100, 275/302, final, invalid bounds, RGB/BGR and 3 resolutions.");
+  puts("PASS: real console renderer RGB/BGR, four colored counters and detail statuses, denial, framebuffer bounds on three resolutions.");
+ }
+--- a/TESTS.GTS
++++ b/TESTS.GTS
+@@ -1,5 +1,5 @@
+ GENESIS TASKS 1
+-# GENESIS 0.0.70 - G070-R1
++# GENESIS 0.0.70.1 - G0701-R1
+ # Fichier texte ASCII - un test par ligne. Aucune execution au demarrage.
+ # TASK RUN lance le lot, y compris la reprise NVMe sur SSD de test.
+ # TASK RUN 1..10 lance une sequence integree; TASK LIST affiche les choix.
