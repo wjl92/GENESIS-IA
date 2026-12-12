@@ -1,0 +1,17 @@
+# GENESIS 0.0.70 — Transfert informations pour APPS — TIA-011
+Build G070-R1 • Base 0.0.69 • 12/12/2026. Livraison expérimentale.
+## Changements
+Nouveau laboratoire interne de 3 volumes FAT32 distincts en RAM, chacun avec 32 clusters de 512 octets matérialisés, deux FAT miroir, noms courts 8.3, chemins absolus et profondeur maximale de 4 composants. Création de dossiers et TXT, copie locale ou inter-volume, relecture comparée avant publication de la transaction. Aucun écrasement ou effacement individuel. LAB RESET CONFIRM réinitialise seulement la session volatile. La création native générique sur SSD n'est pas disponible.
+Le laboratoire ne monte aucun disque réel et les tests utilisent des fixtures distinctes de la session humaine. Accès console humaine uniquement, audit obligatoire et texte de LAB CREATE masqué dans l'audit/historique. Pas d'extension des privilèges de l'IA.
+## Contrat Claude / APPS
+SDK C17 freestanding x86-64, validation statique ELF64 inchangés. Le BootInfo ABI 7 reste interne. Chargement/exécution externe désactivés; aucun handle fichier, nouvelle syscall ou API TASK/LAB publique. Ne pas appeler pilote/mémoire physique ni considérer la console comme API.
+Conserver moteur Notepad indépendant, UTF-8, LF et CRLF, format TXT standard, architecture adaptateurs d'I/O simulés. Préparer opérations créer sans écraser, mkdir, copie, lecture, EOF, vérification exacte, limites, nom invalide, refus d'accès, absence et échec atomique simulé. Le laboratoire n'est pas un runtime APPS. Attendre contrat public typé, handles avec droits, limites, résultats structurés, et isolation Ring 3 réelle avant adaptation de production.
+## Validation et sécurité
+302 identifiants : 277 historiques inchangés + 25 nouveaux (CHECK LAB 0..24). TASK RUN 10 exécute tout; TASK RUN 8 (171 contrôles) FAT32 et laboratoire; TEST LAB 25 vérifications dédiées. Dix séquences conservées. TASK RUN seul utilise TESTS.GTS version 1. Un plan contenant des montages physiques est refusé avant toute action si montage préexistant (FS UNMOUNT puis relancer). La simulation complète a obtenu 299 OK, 2 alertes, 0 échec, 1 ignoré; les alertes et l'ignoré simulés sont attendus. La suite hôte et ASan/UBSan (fuites désactivées) du nouveau laboratoire passent. Pas de démarrage physique ni QEMU vérifié pour 0.0.70.
+## Stockage physique
+Les photos 0.0.69 donnaient 260 OK, 15 alertes, 0 échec, 2 ignorés. Les 15 alertes concernent les cinq contrôles de fixtures absentes pour chacun des trois volumes. Préparation facultative via Complement/tools/windows/PREPARER-TESTDATA.ps1 : lecture seule par défaut, -Apply explicite, cibles FAT32 et labels contrôlés, pas d'écrasement, ni formatage, ni attribution de lettres. Non testé sur Windows réel. Les trois jeux TESTDATA sont aussi inclus dans Complement. Ne pas confondre tests RAM et validation du SSD.
+## Suite
+Poursuivre, indépendamment du SDK applicatif, les tests de corruption et panne, contrôles de droits/identité, transactions persistantes et récupération, puis publication d'une API fichier typée pour les applications isolées.
+
+## Provenance et intégration GitHub
+Ce transfert décrit la livraison locale GENESIS-0.0.70-UEFI.zip (SHA-256 : `e1e2714a69495ee4ace12626fe595f7a49a18d7cb780b175992fd9094ff5e7b3`). La version 0.0.70 n'est pas encore importée dans OS/ de ce dépôt. [PDF de référence](GENESIS-0.0.70-Transfert-APPS.pdf) ; [coordination #1](https://github.com/wjl92/GENESIS-IA/issues/1). Ne pas considérer cette note comme une publication d'ABI.
